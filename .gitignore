@@ -7,3 +7,7 @@ dev.duckdb
 # Python geçici dosyaları
 __pycache__/
 *.pyc
+# Mac ve VS Code dosyalari
+.DS_Store
+.vscode/
+venv/
