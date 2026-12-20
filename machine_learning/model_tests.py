@@ -2,6 +2,9 @@ from sklearn.base import clone
 import pandas as pd
 import numpy as np
 from pathlib import Path
+import duckdb
+
+import joblib
 
 from sklearn.cluster import KMeans
 from sklearn.model_selection import train_test_split
@@ -17,13 +20,20 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 # 1. VERİ SETİNİ YÜKLEME VE TEMİZLEME
 # ==================================================
 
-DATA_PATH = (
+# dbt tarafından oluşturulan DuckDB tablosundan verileri al
+DB_PATH = (
     Path(__file__).resolve().parent.parent
-    / "data"
-    / "AB_NYC_2019.csv"
+    / "dev.duckdb"
 )
 
-df = pd.read_csv(DATA_PATH)
+connection = duckdb.connect(str(DB_PATH), read_only=True)
+
+df = connection.execute("""
+    SELECT *
+    FROM main.mart_dashboard_listings
+""").df()
+
+connection.close()
 
 print("\nVERİ SETİ BAŞARIYLA YÜKLENDİ")
 print("-" * 50)
@@ -367,6 +377,30 @@ best_model_name = optimization_df.loc[
 ]
 
 best_model = trained_models[best_model_name]
+
+
+# ==================================================
+# EĞİTİLMİŞ MODELİ STREAMLIT İÇİN KAYDET
+# ==================================================
+
+MODEL_PATH = (
+    Path(__file__).resolve().parent
+    / "airbnb_model.pkl"
+)
+
+model_bundle = {
+    "model": best_model,
+    "preprocessor": preprocessor,
+    "location_model": location_model,
+    "numeric_features": numeric_features,
+    "categorical_features": categorical_features
+}
+
+joblib.dump(model_bundle, MODEL_PATH)
+
+print("\nMODEL BAŞARIYLA KAYDEDİLDİ")
+print("Model dosyası:", MODEL_PATH)
+
 
 print("\nSEÇİLEN EN İYİ MODEL:", best_model_name)
 

@@ -1,9 +1,10 @@
+
 {{ config(materialized='table') }}
 
  /*
- Bu model Power BI dashboard'u için hazırlanmıştır.
+ Bu model Power BI dashboard ve makine öğrenmesi
+ çalışmaları için hazırlanmıştır.
  Her Airbnb ilanını ayrı bir satırda tutar.
- Mahalle, oda türü, fiyat ve diğer analiz alanlarını içerir.
  */
 
 select
@@ -13,6 +14,8 @@ select
     host_name,
     neighbourhood_group,
     neighbourhood,
+    latitude,
+    longitude,
     room_type,
     price,
     minimum_nights,
