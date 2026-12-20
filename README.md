@@ -274,3 +274,23 @@ Proje dosyaları GitHub üzerinde tutulmaktadır.
 GitHub deposu:
 
 [New York Airbnb Veri Analizi](https://github.com/islamblt/airbnb-veri-analizi)
+
+## Streamlit Arayüzü ve Airbnb Fiyat Tahmini
+
+Proje kapsamında Streamlit kullanılarak interaktif bir Airbnb fiyat tahmin arayüzü geliştirilmiştir.
+
+### Eklenen Özellikler
+- Airbnb veri setinin uygulamaya entegre edilmesi.
+- Toplam ilan, ortalama fiyat ve mahalle sayısı gibi istatistiklerin gösterilmesi.
+- Oda türlerine ve bölgelere göre veri görselleştirmeleri.
+- Kullanıcıdan bölge, mahalle, oda türü ve ilan bilgilerini alan form.
+- Makine öğrenmesi modelinin uygulamaya entegre edilmesi.
+- Kullanıcı girdilerine göre tahmini gecelik Airbnb fiyatının hesaplanması.
+
+### Kullanılan Teknolojiler
+- Python
+- Streamlit
+- Pandas
+- NumPy
+- Scikit-learn
+- Joblib
