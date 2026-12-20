@@ -1,23 +1,29 @@
-# New York Airbnb Veri Analizi
+# New York Airbnb Veri Analizi ve Makine Öğrenmesi
 
-## 1. Proje Hakkında
+## Proje Hakkında
 
 Bu proje, New York City Airbnb ilanlarının fiyatlarını ve özelliklerini analiz etmek amacıyla hazırlanmıştır.
 
-Projenin amacı, Airbnb ilan fiyatlarının mahallelere ve oda türlerine göre nasıl değiştiğini incelemektir.
+Projenin temel amacı, Airbnb ilan fiyatlarının mahallelere, bölgelere ve oda türlerine göre nasıl değiştiğini incelemek, veri analizi sonuçlarını görselleştirmek ve makine öğrenmesi yöntemleriyle ilan fiyatlarını tahmin etmektir.
 
-## 2. Kullanılan Teknolojiler
+Proje kapsamında Python, DuckDB, dbt ve Power BI teknolojileri kullanılmıştır.
+
+## Kullanılan Teknolojiler
 
 - Python
+- Pandas
+- NumPy
+- Scikit-learn
 - DuckDB
 - dbt Core
 - dbt-duckdb
+- Jupyter Notebook
 - Git
 - GitHub
 - Power BI Desktop
-- HTML / CSV (veri aktarımı için)
+- SQL
 
-## 3. Veri Seti
+## Veri Seti
 
 Projede Kaggle üzerinden alınan New York City Airbnb Open Data veri seti kullanılmıştır.
 
@@ -60,6 +66,12 @@ airbnb_dbt/
 │   ├── mart_neighborhood_room_type_analysis.csv
 │   └── mart_room_type_analysis.csv
 │
+├── machine_learning/
+│   ├── model_tests.py
+│   ├── airbnb_tahmin_sonuclari.csv
+│   ├── gercek_tahmin_karsilastirmasi.png
+│   └── tahmin_hata_dagilimi.png
+│
 ├── airbnb_veri_temizleme.ipynb
 ├── Airbnb_Veri_Analizi.pbix
 ├── dbt_project.yml
@@ -67,7 +79,7 @@ airbnb_dbt/
 └── .gitignore
 ```
 
-### Veri İnceleme ve Temizleme Çalışması
+## Veri İnceleme ve Temizleme
 
 Projeye Python, Pandas ve NumPy kullanılarak hazırlanan `airbnb_veri_temizleme.ipynb` dosyası eklenmiştir.
 
@@ -82,7 +94,6 @@ Bu çalışmada:
 - Oda türleri ve bölge bilgileri incelenmiştir.
 - Yorum sayıları, yorum tarihleri ve müsaitlik bilgileri değerlendirilmiştir.
 - Eksik ilan ve ev sahibi bilgileri kontrol edilmiştir.
-- Tespit edilen veri kalitesi sorunlarına yönelik temizleme kararları değerlendirilmiştir.
 
 **Veri incelemesi sonucunda elde edilen bulgular:**
 
@@ -101,7 +112,7 @@ Bu çalışmada:
 
 İnceleme sonucunda eksik ve olağan dışı değerler değerlendirilmiş, kesin hata olduğu doğrulanamayan kayıtların gereksiz yere silinmemesine karar verilmiştir.
 
-## 4. Veri İşleme ve Dönüştürme
+## Veri İşleme ve Dönüştürme
 
 Verilerin temizlenmesi ve analiz için hazırlanması amacıyla dbt kullanılmıştır.
 
@@ -160,9 +171,9 @@ Verilerin temizlenmesi ve analiz için hazırlanması amacıyla dbt kullanılmı
 - Ortalama minimum konaklama süresini gösterir.
 - Toplam yorum sayılarını ve ortalama müsaitlik günlerini analiz eder.
 
-## 5. Veri Testleri
+## Veri Testleri
 
-Verilerin doğruluğunu ve tutarlılığını kontrol etmek amacıyla dbt testleri oluşturulmuş ve başarıyla çalıştırılmıştır.
+Verilerin doğruluğunu ve tutarlılığını kontrol etmek amacıyla dbt testleri oluşturulmuştur.
 
 Uygulanan testler:
 
@@ -170,79 +181,56 @@ Uygulanan testler:
 - İlan numaralarının boş olmaması (`not_null`).
 - Mahalle bilgilerinin boş olmaması (`not_null`).
 - Fiyat bilgilerinin boş olmaması (`not_null`).
-- Enlem bilgilerinin boş olmaması (`not_null`).
-- Boylam bilgilerinin boş olmaması (`not_null`).
+- Enlem ve boylam bilgilerinin boş olmaması (`not_null`).
 - Oda türlerinin boş olmaması (`not_null`).
 - Oda türlerinin belirlenen değerlerden oluşması (`accepted_values`).
 - Minimum konaklama süresinin boş olmaması (`not_null`).
 - Enlem ve boylam değerlerinin geçerli koordinat aralıklarında olması.
 
-**Test sonucu:** 10 başarılı test, 0 hata.
+Test sonuçları dbt çalıştırma çıktıları üzerinden kontrol edilmiştir.
 
-## 6. dbt Dokümantasyonu
+## dbt Dokümantasyonu ve Proje Kontrolü
 
 - Modeller için açıklamalar eklenmiştir.
 - dbt Docs oluşturulmuştur.
 - Modeller ve veri akışı dokümantasyon üzerinden görüntülenmiştir.
+- `dbt build` komutu ile modellerin ve testlerin çalıştırılması sağlanmıştır.
 
-## 7. Proje Kontrolü
+**Model sayısı: 7**
 
-`dbt build` komutu ile modeller ve testler başarıyla çalıştırılmıştır.
-
-Sonuç:
-
-| Durum | Sayı |
-|---|---:|
-| PASS | 17 |
-| WARN | 0 |
-| ERROR | 0 |
-| SKIP | 0 |
-| TOTAL | 17 |
-
-**Güncel Model Sayısı:** 7
 - 1 Staging modeli
 - 6 Mart modeli
 
-**Veri Testleri:** 10 başarılı, 0 hata.
-
-## 8. GitHub
-
-- GitHub üzerinde özel bir proje deposu oluşturulmuştur.
-- Proje dosyaları ve CSV veri seti depoya yüklenmiştir.
-- Dört takım arkadaşına depo erişimi verilmiştir.
-- Power BI dashboard dosyası ve dashboard için hazırlanan CSV dosyaları depoya yüklenmiştir.
-
-## 9. Power BI Dashboard
+## Power BI Dashboard
 
 Proje kapsamında, dbt ile hazırlanan mart modelleri kullanılarak Power BI Desktop üzerinde etkileşimli bir dashboard oluşturulmuştur.
 
-Dashboard İçeriği
+### Dashboard İçeriği
+
 - Toplam Airbnb ilan sayısı KPI göstergesi.
 - Ortalama gecelik fiyat KPI göstergesi.
 - Ortalama minimum konaklama süresi KPI göstergesi.
-- Bölgeye göre en yüksek fiyat KPI göstergesi.
-- Oda türüne göre ortalama fiyat KPI göstergesi.
-- Oda türüne göre ilan sayısı KPI göstergesi.
-- Mahalle gruplarına göre filtreleme (neighbourhood_group).
-- Oda türlerine göre filtreleme (room_type).
+- Bölgeye göre fiyat karşılaştırmaları.
+- Oda türlerine göre ortalama fiyat karşılaştırmaları.
+- Oda türlerine göre ilan sayıları.
+- Mahalle gruplarına göre filtreleme (`neighbourhood_group`).
+- Oda türlerine göre filtreleme (`room_type`).
 
 ### Dashboard Grafikleri
 
-1. Mahallelere Göre Ortalama Airbnb Fiyatları
+**Mahallelere Göre Ortalama Airbnb Fiyatları**
 
-New York mahallelerindeki Airbnb ilanlarının ortalama gecelik fiyatlarını karşılaştırır. Grafik, mahalleler arasındaki fiyat farklılıklarının incelenmesini sağlar.
+New York mahallelerindeki Airbnb ilanlarının ortalama gecelik fiyatlarını karşılaştırır.
 
-2. Oda Türlerine Göre Ortalama Airbnb Fiyatları
+**Oda Türlerine Göre Ortalama Airbnb Fiyatları**
 
 Entire home/apt, Private room ve Shared room kategorilerindeki ortalama gecelik fiyatları karşılaştırır.
 
-3. Bölgelere Göre Airbnb İlan Dağılımı
+**Bölgelere Göre Airbnb İlan Dağılımı**
 
 Bronx, Brooklyn, Manhattan, Queens ve Staten Island bölgelerindeki Airbnb ilanlarının dağılımını gösterir.
 
 ### Kullanılan Veri Dosyaları
-
-Power BI raporunda kullanılmak üzere dbt mart modellerinden CSV dosyaları oluşturulmuştur.
 
 - `mart_dashboard_listings.csv`
 - `mart_neighborhood_prices.csv`
@@ -251,8 +239,138 @@ Power BI raporunda kullanılmak üzere dbt mart modellerinden CSV dosyaları olu
 - `mart_availability_analysis.csv`
 - `mart_neighborhood_room_type_analysis.csv`
 
-### Dashboard Dosyası
+**Dashboard dosyası:** `Airbnb_Veri_Analizi.pbix`
 
-- `Airbnb_Veri_Analizi.pbix`
+## Makine Öğrenmesi ile Airbnb Fiyat Tahmini
 
-Power BI raporu ve ilgili altı CSV dosyası GitHub deposuna yüklenmiştir.
+Projenin makine öğrenmesi aşamasında, Airbnb ilanlarının özelliklerinden yararlanılarak gecelik fiyat tahmini yapılmıştır.
+
+Çalışma Python ve Scikit-learn kütüphanesi kullanılarak gerçekleştirilmiştir.
+
+### Kullanılan Özellikler
+
+Model eğitiminde aşağıdaki değişkenler kullanılmıştır:
+
+- neighbourhood_group
+- neighbourhood
+- latitude
+- longitude
+- room_type
+- minimum_nights
+- number_of_reviews
+- reviews_per_month
+- calculated_host_listings_count
+- availability_365
+
+Tahmin edilmek istenen değişken `price` olarak belirlenmiştir.
+
+### Veri Ön İşleme
+
+- Sıfır fiyatlı ilanlar model verisinden çıkarılmıştır.
+- Eksik `reviews_per_month` değerleri 0 ile doldurulmuştur.
+- Sayısal değişkenlerde eksik değerler için medyan yöntemi kullanılmıştır.
+- Kategorik değişkenler One-Hot Encoding yöntemiyle sayısal verilere dönüştürülmüştür.
+- Fiyat değişkenindeki yüksek değer farklılıklarını azaltmak amacıyla `log1p` dönüşümü uygulanmıştır.
+- Veriler %80 eğitim ve %20 test olacak şekilde ayrılmıştır.
+
+### Konum Kümeleme
+
+K-Means algoritması kullanılarak ilanların coğrafi konumları 10 kümeye ayrılmıştır.
+
+Kümeleme işlemi yalnızca eğitim verisi üzerinden öğrenilmiş, test verileri ise öğrenilen kümelere yerleştirilmiştir.
+
+Böylece test verisinin model eğitimini etkilemesinin önüne geçilmiştir.
+
+### Denenen Algoritmalar
+
+Fiyat tahmini için üç farklı makine öğrenmesi algoritması değerlendirilmiştir:
+
+- Linear Regression
+- Decision Tree
+- Random Forest
+
+Yapılan karşılaştırmalar sonucunda Random Forest modeli en uygun model olarak seçilmiştir.
+
+Ayrıca Random Forest modelinin farklı parametreleri ve yüksek fiyatlı ilanların model performansına etkisi incelenmiştir.
+
+### Model Performans Sonuçları
+
+Son Random Forest modelinin test verisi üzerindeki sonuçları:
+
+| Değerlendirme Ölçütü | Sonuç |
+|---|---:|
+| MAE | 55,83 $ |
+| RMSE | 177,03 $ |
+| R² | 0,2172 |
+
+**Değerlendirme ölçütlerinin anlamları:**
+
+- **MAE (Mean Absolute Error):** Tahmin edilen fiyatlar ile gerçek fiyatlar arasındaki ortalama mutlak farkı gösterir.
+- **RMSE (Root Mean Squared Error):** Büyük tahmin hatalarına daha fazla ağırlık veren hata ölçütüdür.
+- **R² (Determination Coefficient):** Modelin fiyatlardaki değişimin ne kadarını açıklayabildiğini gösterir.
+
+Modelin R² değeri yaklaşık 0,2172 olup fiyat değişkenliğinin %21,72'sini açıklamaktadır.
+
+### Aykırı Değer Analizi
+
+Fiyat değişkeninin yüzde 99'luk dilim değeri 799 dolar olarak belirlenmiştir.
+
+Bu sınır kullanılarak yüksek fiyatlı ilanların model performansına etkisi incelenmiştir.
+
+İki farklı eğitim senaryosu karşılaştırılmıştır:
+
+- Bütün eğitim verileriyle eğitilen Random Forest modeli.
+- 799 dolar üzerindeki eğitim ilanları çıkarılarak eğitilen Random Forest modeli.
+
+Karşılaştırma sonucunda yüksek fiyatlı ilanların çıkarılması MAE değerinde küçük bir iyileşme sağlarken RMSE ve R² değerlerinde olumsuz sonuç oluşturmuştur.
+
+Bu nedenle nihai modelde bütün eğitim verilerinin kullanılması tercih edilmiştir.
+
+### Tahmin Sonuçlarının İncelenmesi
+
+Test verisindeki 9.777 ilan için gerçek ve tahmin edilen fiyatlar karşılaştırılmıştır.
+
+Tahmin sonuçları aşağıdaki dosyaya kaydedilmiştir:
+
+`machine_learning/airbnb_tahmin_sonuclari.csv`
+
+Dosyada bulunan sütunlar:
+
+- Gerçek Fiyat
+- Tahmin Edilen Fiyat
+- Hata
+
+Ayrıca gerçek fiyatlar ile tahmin edilen fiyatların karşılaştırılması ve tahmin hatalarının dağılımı grafiklerle incelenmiştir.
+
+Kullanılan grafik dosyaları:
+
+- `gercek_tahmin_karsilastirmasi.png`
+- `tahmin_hata_dagilimi.png`
+
+### Makine Öğrenmesi Sonuçlarının Değerlendirilmesi
+
+Random Forest modeli, diğer denenen algoritmalara kıyasla daha iyi sonuç vermiştir.
+
+Bununla birlikte modelin tahmin performansı tüm fiyat aralıklarında aynı değildir. Özellikle yüksek fiyatlı ilanlarda tahmin hataları artmaktadır.
+
+Bu durum, veri setindeki fiyat dağılımının dengesizliği ve yüksek fiyatlı ilanların özelliklerinin farklılaşmasıyla ilişkili olabilir.
+
+Sonuç olarak model, Airbnb fiyatlarını tahmin etmek için uygulanabilir bir başlangıç çalışması sunmakta ancak daha yüksek doğruluk için ek özelliklere ve geliştirmelere ihtiyaç duymaktadır.
+
+## GitHub
+
+- GitHub üzerinde proje deposu oluşturulmuştur.
+- Proje dosyaları GitHub'a yüklenmiştir.
+- Takım arkadaşlarına depo erişimi verilmiştir.
+- Power BI raporu ve CSV dosyaları depoya eklenmiştir.
+- Makine öğrenmesi kodları ve tahmin sonuçları depoya eklenmiştir.
+
+## Genel Sonuç
+
+Bu projede New York City Airbnb ilanları veri analizi, veri ambarı oluşturma, görselleştirme ve makine öğrenmesi aşamalarından geçirilmiştir.
+
+Python ile veri inceleme ve temizleme çalışmaları gerçekleştirilmiş, DuckDB ve dbt kullanılarak veri modelleri oluşturulmuş, Power BI ile etkileşimli dashboard hazırlanmıştır.
+
+Son aşamada Scikit-learn kullanılarak farklı makine öğrenmesi algoritmaları denenmiş ve Random Forest modeliyle Airbnb ilan fiyatları tahmin edilmiştir.
+
+Proje sonucunda hem Airbnb fiyatlarının bölgelere ve oda türlerine göre dağılımı incelenmiş hem de ilan özelliklerinden yararlanılarak fiyat tahmini yapılmıştır.
