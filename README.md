@@ -19,6 +19,7 @@ Proje kapsamında veri analizi, veri temizleme, veri ambarı oluşturma, ETL sü
 - Git LFS
 - Power BI Desktop
 - Jupyter Notebook
+- Streamlit
 
 ## Veri Seti
 
@@ -257,6 +258,8 @@ airbnb_dbt/
 │
 ├── airbnb_veri_temizleme.ipynb
 ├── Airbnb_Veri_Analizi.pbix
+├── app.py
+├── requirements.txt
 ├── dbt_project.yml
 ├── README.md
 └── .gitignore
@@ -277,20 +280,38 @@ GitHub deposu:
 
 ## Streamlit Arayüzü ve Airbnb Fiyat Tahmini
 
-Proje kapsamında Streamlit kullanılarak interaktif bir Airbnb fiyat tahmin arayüzü geliştirilmiştir.
+Proje kapsamında, eğitilmiş makine öğrenmesi modelinin kullanıcılar tarafından etkileşimli şekilde kullanılabilmesi için Streamlit tabanlı bir web arayüzü geliştirilmiştir.
 
-### Eklenen Özellikler
-- Airbnb veri setinin uygulamaya entegre edilmesi.
-- Toplam ilan, ortalama fiyat ve mahalle sayısı gibi istatistiklerin gösterilmesi.
-- Oda türlerine ve bölgelere göre veri görselleştirmeleri.
-- Kullanıcıdan bölge, mahalle, oda türü ve ilan bilgilerini alan form.
-- Makine öğrenmesi modelinin uygulamaya entegre edilmesi.
-- Kullanıcı girdilerine göre tahmini gecelik Airbnb fiyatının hesaplanması.
+### Uygulama Özellikleri
 
-### Kullanılan Teknolojiler
-- Python
-- Streamlit
-- Pandas
-- NumPy
-- Scikit-learn
-- Joblib
+- Veri setine ait genel istatistiklerin görüntülenmesi.
+- Bölge, mahalle ve oda türü seçimi.
+- İlan özelliklerinin kullanıcı tarafından girilmesi.
+- K-Means algoritmasıyla elde edilen konum kümesinin tahmin sürecinde kullanılması.
+- Random Forest modeli ile tahmini gecelik fiyat hesaplanması.
+- Tahmin sonucunun kompakt bir fiyat kartında gösterilmesi.
+- Oda türlerine ve bölgelere göre ilan dağılımlarının görselleştirilmesi.
+- Airbnb fiyat dağılımının grafiklerle incelenmesi.
+- Veri setinin uygulama üzerinden görüntülenmesi.
+
+### Uygulama Bağımlılıkları ve Çalıştırma
+
+Uygulamanın farklı bilgisayarlarda ve sunucu ortamlarında çalışabilmesi için gerekli Python kütüphaneleri `requirements.txt` dosyasında tanımlanmıştır. Kütüphane sürümleri de bu dosyada sabitlenmiştir.
+
+Gerekli kütüphaneleri yüklemek için:
+
+```bash
+pip install -r requirements.txt
+```
+
+Streamlit uygulamasını başlatmak için:
+
+```bash
+streamlit run app.py
+```
+
+### Uygulama Dosyaları
+
+- `app.py`: Streamlit uygulamasının kaynak kodu.
+- `requirements.txt`: Gerekli Python kütüphanelerini ve sürümlerini tanımlar.
+- `machine_learning/airbnb_model.pkl`: Fiyat tahmininde kullanılan eğitilmiş model.
