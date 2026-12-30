@@ -4,7 +4,7 @@
 
 Bu proje, New York City Airbnb ilanlarının fiyatlarını ve özelliklerini analiz etmek, mahalleler ve oda türleri arasındaki fiyat farklılıklarını incelemek ve makine öğrenmesi yöntemleriyle gecelik ilan fiyatlarını tahmin etmek amacıyla geliştirilmiştir.
 
-Proje kapsamında veri analizi, veri temizleme, veri ambarı oluşturma, ETL süreçleri, veri modelleme, Power BI görselleştirme ve makine öğrenmesi çalışmaları gerçekleştirilmiştir.
+Proje kapsamında veri analizi, veri temizleme, veri ambarı oluşturma, ETL süreçleri, veri dönüştürme, Power BI görselleştirme ve makine öğrenmesi çalışmaları gerçekleştirilmiştir.
 
 ## Kullanılan Teknolojiler
 
@@ -23,9 +23,9 @@ Proje kapsamında veri analizi, veri temizleme, veri ambarı oluşturma, ETL sü
 
 ## Veri Seti
 
-Projede Kaggle üzerinden alınan New York City Airbnb Open Data veri seti kullanılmıştır.
+Projede Kaggle üzerinden alınan New York City Airbnb açık veri seti kullanılmıştır.
 
-- Veri kaynağı: [Kaggle - New York City Airbnb Open Data](https://www.kaggle.com/datasets/dgomonov/new-york-city-airbnb-open-data)
+- Veri kaynağı: Kaggle - New York City Airbnb Açık Verileri
 - Dosya adı: `AB_NYC_2019.csv`
 - Toplam kayıt: 48.895
 - Toplam sütun: 16
@@ -37,24 +37,24 @@ Python, Pandas ve NumPy kullanılarak veri setinin genel yapısı incelenmiş ve
 
 Gerçekleştirilen çalışmalar:
 
-- Veri setinin satır ve sütun yapısının incelenmesi.
-- Eksik değerlerin sayısının ve oranının hesaplanması.
+- Veri kümesinin satır ve sütun yapısının incelenmesi.
+- Eksik değerlerin miktarının ve ayrıntılarının gösterilmesi.
 - Yinelenen kayıtların kontrol edilmesi.
 - Sıfır, negatif ve olağan dışı fiyat değerlerinin incelenmesi.
 - Minimum konaklama sürelerinin değerlendirilmesi.
 - Enlem ve boylam bilgilerinin kontrol edilmesi.
-- Oda türü ve mahalle bilgilerinin analiz edilmesi.
+- Oda türü ve mahalle bilgilerinin analizi.
 - Yorum ve müsaitlik bilgilerinin incelenmesi.
 
-Veri incelemesinde tespit edilen sorunlar değerlendirilmiş, kesin hata olduğu doğrulanamayan kayıtların gereksiz yere silinmemesine dikkat edilmiştir.
+Veri incelemesinde tespit edilen sorunlar değerlendirilmiş, hatalı olduğu kesin olarak doğrulanamayan kayıtların gereksiz yere silinmemesine dikkat edilmiştir.
 
-Veri temizleme çalışması `airbnb_veri_temizleme.ipynb` dosyasında bulunmaktadır.
+Veri inceleme ve temizleme çalışması `airbnb_veri_temizleme.ipynb` dosyasında bulunmaktadır.
 
 ## Veri Ambarı ve dbt Çalışmaları
 
 Verilerin düzenlenmesi, dönüştürülmesi ve analizlere hazır hale getirilmesi amacıyla DuckDB ve dbt kullanılmıştır.
 
-### Staging Model
+### Hazırlık Modeli
 
 `stg_airbnb_listings`
 
@@ -62,7 +62,7 @@ Verilerin düzenlenmesi, dönüştürülmesi ve analizlere hazır hale getirilme
 - Veri tiplerini düzenler.
 - Metin alanlarını temizler.
 - Boş metinleri NULL değerlerine dönüştürür.
-- Tarih ve sayısal alanları uygun veri tiplerine dönüştürür.
+- Tarih ve sayısal alanların uygun veri tiplerine dönüştürülmesini sağlar.
 
 ### Mart Modelleri
 
@@ -80,12 +80,12 @@ Verilerin düzenlenmesi, dönüştürülmesi ve analizlere hazır hale getirilme
 
 - Her ilanı ayrı bir satırda tutar.
 - Mahalle, oda türü, fiyat, yorum ve müsaitlik bilgilerini içerir.
-- Enlem ve boylam bilgilerini de içererek makine öğrenmesi çalışmalarına veri sağlar.
+- Enlem ve boylam bilgilerini sağlayarak makine öğrenmesi çalışmalarında konum verilerinin kullanılmasına yardımcı olur.
 
 **mart_host_analysis**
 
-- Ev sahiplerine göre ilan sayılarını ve fiyatları analiz eder.
-- Ev sahibi performansını yorum ve müsaitlik bilgileriyle değerlendirir.
+- Ev sahiplerine göre ilan sayılarını ve fiyatlarını analiz eder.
+- Ev sahiplerinin yorum ve müsaitlik bilgileriyle birlikte değerlendirilmesini sağlar.
 
 **mart_availability_analysis**
 
@@ -97,39 +97,39 @@ Verilerin düzenlenmesi, dönüştürülmesi ve analizlere hazır hale getirilme
 
 ## Veri Testleri ve dbt Dokümantasyonu
 
-Verilerin doğruluğunu ve tutarlılığını kontrol etmek amacıyla dbt testleri hazırlanmıştır.
+Verilerin doğruluğunu kontrol etmek amacıyla dbt testleri yapılmıştır.
 
 Uygulanan kontroller:
 
 - İlan numaralarının benzersiz olması.
-- Zorunlu alanların boş olmaması.
-- Oda türlerinin belirlenen değerlerden oluşması.
+- Gerekli alanların boş olmaması.
+- Oda türlerinin tanımlanan değerler arasında bulunması.
 - Enlem ve boylam değerlerinin geçerli aralıklarda olması.
 
 Son başarılı dbt çalıştırmasında:
 
 | Durum | Sayı |
 |---|---:|
-| PASS | 17 |
-| WARN | 0 |
-| ERROR | 0 |
-| SKIP | 0 |
+| GEÇ | 17 |
+| UYARI | 0 |
+| HATA | 0 |
+| ATLA | 0 |
 
-dbt Docs kullanılarak modeller ve veri akışı için dokümantasyon oluşturulmuştur.
+dbt Docs aracılığıyla modeller ve veri alanları için dokümantasyon oluşturulmuştur.
 
-## Power BI Dashboard
+## Power BI Kontrol Paneli
 
-dbt mart modellerinden oluşturulan CSV dosyaları kullanılarak Power BI Desktop üzerinde etkileşimli bir dashboard hazırlanmıştır.
+dbt mart modellerinden alınan CSV dosyaları kullanılarak Power BI Desktop üzerinde etkileşimli bir kontrol paneli oluşturulmuştur.
 
 ### KPI Göstergeleri
 
 - Toplam Airbnb ilan sayısı.
 - Ortalama gecelik fiyat.
-- Ortalama minimum konaklama süresi.
-- Bölgeye göre fiyat göstergeleri.
-- Oda türüne göre fiyat ve ilan sayısı göstergeleri.
+- Ortalama konaklama süresi.
+- Bölgelere göre fiyat karşılaştırmaları.
+- Oda türlerine göre fiyat ve ilan sayısı.
 
-### Dashboard Grafikleri
+### Kontrol Paneli Grafikleri
 
 - Mahallelere göre ortalama Airbnb fiyatları.
 - Oda türlerine göre ortalama Airbnb fiyatları.
@@ -159,7 +159,7 @@ New York Airbnb ilanlarının gecelik fiyatlarını tahmin etmek amacıyla makin
 
 ### Modelleme Problemi
 
-Tahmin problemi, Airbnb ilanlarının özelliklerinden yararlanarak gecelik fiyatın tahmin edilmesi şeklinde tanımlanmıştır.
+Tahmin problemi, Airbnb ilanlarının özelliklerinden yararlanılarak gecelik fiyatın tahmin edilmesi şeklinde ele alınmıştır.
 
 - Hedef değişken: `price`
 - Veri kaynağı: DuckDB içerisindeki `mart_dashboard_listings` tablosu.
@@ -183,21 +183,21 @@ Tahmin problemi, Airbnb ilanlarının özelliklerinden yararlanarak gecelik fiya
 - Eksik sayısal değerler medyan ile doldurulmuştur.
 - Kategorik değişkenlere One-Hot Encoding uygulanmıştır.
 - Fiyat değişkenine logaritmik dönüşüm uygulanmıştır.
-- K-Means algoritmasıyla coğrafi konumlar 10 kümeye ayrılmıştır.
+- K-Means yöntemiyle konumlar 10 kümeye ayrılmıştır.
 
 ### Kullanılan Algoritmalar
 
 Üç farklı makine öğrenmesi algoritması karşılaştırılmıştır:
 
-- Linear Regression
-- Decision Tree
-- Random Forest
+- Doğrusal Regresyon.
+- Karar Ağacı.
+- Rastgele Orman (Random Forest).
 
-Random Forest algoritması farklı parametrelerle test edilmiş ve modeller MAE, RMSE ve R² metrikleri üzerinden değerlendirilmiştir.
+Random Forest modeli farklı parametrelerle test edilmiş ve modeller MAE, RMSE ve R² metrikleri üzerinden değerlendirilmiştir.
 
 ### Model Performansı
 
-Seçilen Random Forest modelinin test sonuçları:
+Seçilen Rastgele Orman modelinin test sonuçları:
 
 | Performans metriği | Sonuç |
 |---|---:|
@@ -209,15 +209,15 @@ Ayrıca aykırı fiyat değerlerinin model performansına etkisi incelenmiş, ge
 
 ### Modelin Kaydedilmesi
 
-Eğitilmiş model ve veri dönüştürme bileşenleri Joblib kullanılarak kaydedilmiştir.
+Eğitilmiş model ve dönüştürme bileşenleri Joblib kullanılarak kaydedilmiştir.
 
 Model dosyası:
 
 `machine_learning/airbnb_model.pkl`
 
-Yaklaşık 220 MB boyutundaki model dosyası, GitHub'a Git LFS (Large File Storage) kullanılarak yüklenmiştir.
+Yaklaşık 220 MB boyutundaki model dosyası, GitHub'a Git LFS (Büyük Dosya Depolama) aracılığıyla yüklenmiştir.
 
-## Proje Dosya Yapısı
+## Proje Dosyası Yapısı
 
 ```text
 airbnb_dbt/
@@ -267,36 +267,73 @@ airbnb_dbt/
 
 ## GitHub
 
-Proje dosyaları GitHub üzerinde tutulmaktadır.
+Proje dosyaları GitHub üzerinde yönetilmektedir.
 
 - Proje kodları ve SQL modelleri depoya yüklenmiştir.
 - Power BI raporu ve ilgili CSV dosyaları eklenmiştir.
 - Makine öğrenmesi kodu ve tahmin sonuçları yüklenmiştir.
 - Büyük boyutlu model dosyası Git LFS ile yönetilmektedir.
+- Streamlit uygulamasında yapılan geliştirmeler ayrı bir Git dalında hazırlanmış ve Pull Request üzerinden ana projeye aktarılmak üzere sunulmuştur.
 
-GitHub deposu:
+GitHub projesi:
 
-[New York Airbnb Veri Analizi](https://github.com/islamblt/airbnb-veri-analizi)
+[New York Airbnb Veri Analizi ve Fiyat Tahmini](https://github.com/islamblt/airbnb-veri-analizi)
 
 ## Streamlit Arayüzü ve Airbnb Fiyat Tahmini
 
-Proje kapsamında, eğitilmiş makine öğrenmesi modelinin kullanıcılar tarafından etkileşimli şekilde kullanılabilmesi için Streamlit tabanlı bir web arayüzü geliştirilmiştir.
+Proje kapsamında, geliştirilen makine öğrenmesi modelinin kullanıcılar tarafından etkileşimli şekilde kullanılabilmesi için Streamlit tabanlı bir web uygulaması hazırlanmıştır.
+
+Uygulama, veri setine ait genel bilgileri görüntülemenin yanında kullanıcıların kendi ilan özelliklerini girerek gecelik fiyat tahmini almasına imkân sağlamaktadır.
 
 ### Uygulama Özellikleri
 
 - Veri setine ait genel istatistiklerin görüntülenmesi.
 - Bölge, mahalle ve oda türü seçimi.
 - İlan özelliklerinin kullanıcı tarafından girilmesi.
-- K-Means algoritmasıyla elde edilen konum kümesinin tahmin sürecinde kullanılması.
-- Random Forest modeli ile tahmini gecelik fiyat hesaplanması.
+- K-Means uygulamasıyla elde edilen konum kümesinin tahmin sürecinde kullanılması.
+- Rastgele Orman modeli ile gecelik fiyat tahmini yapılması.
 - Tahmin sonucunun kompakt bir fiyat kartında gösterilmesi.
-- Oda türlerine ve bölgelere göre ilan dağılımlarının görselleştirilmesi.
-- Airbnb fiyat dağılımının grafiklerle incelenmesi.
+- Oda türlerine ve bölgelere göre ilan dağılımlarının görsel olarak incelenmesi.
+- Airbnb ilanlarının fiyat durumlarının ayrıntılı olarak incelenmesi.
 - Veri setinin uygulama üzerinden görüntülenmesi.
 
-### Uygulama Bağımlılıkları ve Çalıştırma
+### Makine Öğrenmesi Modelinin Uygulamaya Entegrasyonu
 
-Uygulamanın farklı bilgisayarlarda ve sunucu ortamlarında çalışabilmesi için gerekli Python kütüphaneleri `requirements.txt` dosyasında tanımlanmıştır. Kütüphane sürümleri de bu dosyada sabitlenmiştir.
+Eğitilmiş Random Forest modeli Joblib kullanılarak Streamlit uygulamasına entegre edilmiştir.
+
+- Uygulama başlatıldığında kayıtlı model yüklenmektedir.
+- Kullanıcının girdiği ilan özellikleri tahmin sürecine aktarılmaktadır.
+- Girilen bilgiler modelin beklediği veri yapısına uygun şekilde işlenmektedir.
+- Model tarafından üretilen tahmin sonucu kullanıcıya gösterilmektedir.
+- Tahmin sonucu uygulama içerisinde fiyat kartı üzerinden görüntülenmektedir.
+
+### Tahmin İşlemlerinin Test Edilmesi ve Hata Kontrolleri
+
+Uygulamanın tahmin işlemleri farklı kullanıcı girişleriyle test edilmiştir.
+
+Gerçekleştirilen kontroller:
+
+- Farklı ilan özellikleri girilerek tahmin sonuçlarının kontrol edilmesi.
+- Enlem ve boylam bilgilerinin eksik olması durumunun kontrol edilmesi.
+- Tahmin sırasında oluşabilecek hataların kontrol edilmesi.
+- Modelden dönen tahmin değerinin geçerli olup olmadığının kontrol edilmesi.
+- Sıfır veya negatif fiyat gibi geçersiz tahmin sonuçlarının kullanıcıya gösterilmesinin engellenmesi.
+
+Tahmin işlemleri sırasında oluşabilecek hatalar için hata yakalama mekanizması eklenmiştir. Böylece uygulamanın beklenmeyen girişlerde daha kontrollü çalışması sağlanmıştır.
+
+### Uygulamanın Yayınlanması
+
+Streamlit uygulaması, kullanıcıların yerel bilgisayarlarında kurulum yapmadan erişebilmesi amacıyla Streamlit Community Cloud üzerinden yayınlanacak şekilde hazırlanmıştır.
+
+Yayınlanan uygulamaya aşağıdaki bağlantı üzerinden erişilebilir:
+
+**Canlı uygulama:** [Canlı uygulama bağlantısı]
+
+Uygulamanın GitHub deposuyla bağlantılı olarak çalışması ve gerekli Python bağımlılıklarının `requirements.txt` dosyası üzerinden yüklenmesi planlanmıştır.
+
+## Uygulama Bağımlılıkları ve Çalıştırma
+
+Uygulamanın farklı bilgisayarlarda ve sunucu ortamlarında çalışabilmesi için gerekli Python modülleri `requirements.txt` dosyasında belirtilmiştir.
 
 Gerekli kütüphaneleri yüklemek için:
 
@@ -310,8 +347,8 @@ Streamlit uygulamasını başlatmak için:
 streamlit run app.py
 ```
 
-### Uygulama Dosyaları
+## Uygulama Dosyaları
 
 - `app.py`: Streamlit uygulamasının kaynak kodu.
-- `requirements.txt`: Gerekli Python kütüphanelerini ve sürümlerini tanımlar.
-- `machine_learning/airbnb_model.pkl`: Fiyat tahmininde kullanılan eğitilmiş model.
+- `requirements.txt`: Gerekli Python kütüphanelerini ve sürümlerini içerir.
+- `machine_learning/airbnb_model.pkl`: Fiyat tahmininde kullanılan eğitilmiş Random Forest modelini içerir.

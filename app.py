@@ -106,6 +106,7 @@ with col2:
     )
 
 # FİYAT TAHMİNİ
+
 if st.button("💰 Fiyat Tahmini Yap", use_container_width=True):
 
     konum = df[
@@ -113,39 +114,60 @@ if st.button("💰 Fiyat Tahmini Yap", use_container_width=True):
         (df["neighbourhood"] == mahalle)
     ]
 
-    latitude = konum["latitude"].mean()
-    longitude = konum["longitude"].mean()
+    # Eksik koordinatları kontrol et
+    koordinatlar = konum[["latitude", "longitude"]].dropna()
 
-    # K-Means için sütun isimlerini koru
-    konum_verisi = pd.DataFrame(
-        [[latitude, longitude]],
-        columns=["latitude", "longitude"]
-    )
+    if koordinatlar.empty:
+        st.error("Seçilen mahalle için geçerli konum bilgisi bulunamadı.")
+        st.stop()
 
-    location_cluster = str(
-        location_model.predict(konum_verisi)[0]
-    )
+    latitude = koordinatlar["latitude"].mean()
+    longitude = koordinatlar["longitude"].mean()
 
-    neighbourhood_room_type = f"{mahalle}_{oda_turu}"
+    try:
+        # K-Means konum tahmini
+        konum_verisi = pd.DataFrame(
+            [[latitude, longitude]],
+            columns=["latitude", "longitude"]
+        )
 
-    input_data = pd.DataFrame([{
-        "neighbourhood_group": bolge,
-        "neighbourhood": mahalle,
-        "latitude": latitude,
-        "longitude": longitude,
-        "room_type": oda_turu,
-        "neighbourhood_room_type": neighbourhood_room_type,
-        "minimum_nights": minimum_gece,
-        "number_of_reviews": yorum_sayisi,
-        "reviews_per_month": aylik_yorum,
-        "calculated_host_listings_count": ev_sahibi_ilan,
-        "availability_365": musaitlik,
-        "location_cluster": location_cluster
-    }])
+        location_cluster = str(
+            location_model.predict(konum_verisi)[0]
+        )
 
-    prepared_data = preprocessor.transform(input_data)
+        neighbourhood_room_type = f"{mahalle}_{oda_turu}"
 
-    tahmin = np.expm1(model.predict(prepared_data)[0])
+        input_data = pd.DataFrame([{
+            "neighbourhood_group": bolge,
+            "neighbourhood": mahalle,
+            "latitude": latitude,
+            "longitude": longitude,
+            "room_type": oda_turu,
+            "neighbourhood_room_type": neighbourhood_room_type,
+            "minimum_nights": minimum_gece,
+            "number_of_reviews": yorum_sayisi,
+            "reviews_per_month": aylik_yorum,
+            "calculated_host_listings_count": ev_sahibi_ilan,
+            "availability_365": musaitlik,
+            "location_cluster": location_cluster
+        }])
+
+        prepared_data = preprocessor.transform(input_data)
+
+        tahmin = float(
+            np.expm1(model.predict(prepared_data)[0])
+        )
+
+    except Exception as hata:
+        st.error("Fiyat tahmini sırasında bir hata oluştu.")
+        st.exception(hata)
+        st.stop()
+
+    # Tahmin sonucunu kontrol et
+    if not np.isfinite(tahmin) or tahmin <= 0:
+        st.error("Model geçerli bir fiyat tahmini üretemedi.")
+        st.stop()
+
 
     # KOMPAKT TAHMİN KARTI
     st.divider()
