@@ -4,6 +4,10 @@ import pandas as pd
 import joblib
 import numpy as np
 
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+
 # SAYFA AYARLARI
 st.set_page_config(
     page_title="Airbnb Fiyat Tahmini",
@@ -12,10 +16,20 @@ st.set_page_config(
 )
 
 # VERİ SETİNİ OKU
-df = pd.read_csv("data/AB_NYC_2019.csv")
+@st.cache_data
+def load_data():
+    return pd.read_csv(BASE_DIR / "data" / "AB_NYC_2019.csv")
+
+df = load_data()
 
 # MAKİNE ÖĞRENMESİ MODELİNİ YÜKLE
-model_bundle = joblib.load("machine_learning/airbnb_model.pkl")
+@st.cache_resource
+def load_model():
+    return joblib.load(
+        BASE_DIR / "machine_learning" / "airbnb_model.pkl"
+    )
+
+model_bundle = load_model()
 
 model = model_bundle["model"]
 preprocessor = model_bundle["preprocessor"]
