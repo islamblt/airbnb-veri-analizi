@@ -273,7 +273,7 @@ Proje dosyaları GitHub üzerinde yönetilmektedir.
 - Power BI raporu ve ilgili CSV dosyaları eklenmiştir.
 - Makine öğrenmesi kodu ve tahmin sonuçları yüklenmiştir.
 - Büyük boyutlu model dosyası Git LFS ile yönetilmektedir.
-- Streamlit uygulamasında yapılan geliştirmeler ayrı bir Git dalında hazırlanmış ve Pull Request üzerinden ana projeye aktarılmak üzere sunulmuştur.
+- Streamlit uygulamasında yapılan geliştirmeler ayrı bir Git dalında hazırlanmış ve Pull Request üzerinden ana projeye aktarılmıştır.
 
 GitHub projesi:
 
@@ -323,13 +323,11 @@ Tahmin işlemleri sırasında oluşabilecek hatalar için hata yakalama mekanizm
 
 ### Uygulamanın Yayınlanması
 
-Streamlit uygulaması, kullanıcıların yerel bilgisayarlarında kurulum yapmadan erişebilmesi amacıyla Streamlit Community Cloud üzerinden yayınlanacak şekilde hazırlanmıştır.
+Streamlit uygulaması, Streamlit Community Cloud üzerinden yayınlanmıştır. Kullanıcılar herhangi bir kurulum yapmadan uygulamaya internet üzerinden erişebilir ve Airbnb ilanları için fiyat tahmini gerçekleştirebilir.
 
 Yayınlanan uygulamaya aşağıdaki bağlantı üzerinden erişilebilir:
 
 **Canlı uygulama:** [Airbnb Fiyat Tahmini Uygulaması](https://airbnb-fiyat-tahmini.streamlit.app/)
-
-Uygulamanın GitHub deposuyla bağlantılı olarak çalışması ve gerekli Python bağımlılıklarının `requirements.txt` dosyası üzerinden yüklenmesi planlanmıştır.
 
 ## Uygulama Bağımlılıkları ve Çalıştırma
 
