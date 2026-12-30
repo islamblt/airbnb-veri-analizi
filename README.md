@@ -327,7 +327,7 @@ Streamlit uygulaması, kullanıcıların yerel bilgisayarlarında kurulum yapmad
 
 Yayınlanan uygulamaya aşağıdaki bağlantı üzerinden erişilebilir:
 
-**Canlı uygulama:** [Canlı uygulama bağlantısı]
+**Canlı uygulama:** [Airbnb Fiyat Tahmini Uygulaması](https://airbnb-fiyat-tahmini.streamlit.app/)
 
 Uygulamanın GitHub deposuyla bağlantılı olarak çalışması ve gerekli Python bağımlılıklarının `requirements.txt` dosyası üzerinden yüklenmesi planlanmıştır.
 
